@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@drawable/widget_glass">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="SCHOOL" android:textColor="#AFC8E5"
+            android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.12"/>
+        <TextView android:id="@+id/status" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="ГОТОВО"
+            android:textColor="#8FCBFF" android:textSize="9sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <TextView android:id="@+id/subject" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical"
+        android:text="Добавь расписание" android:textColor="#FFFFFF"
+        android:textSize="17sp" android:textStyle="bold" android:maxLines="2"/>
+    <TextView android:id="@+id/countdown" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="в приложении"
+        android:textColor="#8FCBFF" android:textSize="21sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/subtitle" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Нажми, чтобы настроить"
+        android:textColor="#AAB9CC" android:textSize="10sp" android:maxLines="1"/>
+</LinearLayout>
