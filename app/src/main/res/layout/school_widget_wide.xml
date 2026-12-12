@@ -1,0 +1,73 @@
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wide_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/widget_glass">
+
+    <TextView
+        android:id="@+id/wide_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="DARK GLASS SCHOOL"
+        android:textColor="#8FCBFF"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/wide_subject"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="Текущий урок"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/wide_countdown"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:text="До звонка 15:00"
+        android:textColor="#8FCBFF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/wide_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Кабинет 12"
+        android:textColor="#AAB9CC"
+        android:textSize="11sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="9dp"
+        android:layout_marginBottom="7dp"
+        android:background="#35FFFFFF" />
+
+    <TextView
+        android:id="@+id/wide_next_one"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="09:00 Математика"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/wide_next_two"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="09:50 Физика"
+        android:textColor="#AAB9CC"
+        android:textSize="12sp"
+        android:maxLines="1" />
+
+</LinearLayout>
