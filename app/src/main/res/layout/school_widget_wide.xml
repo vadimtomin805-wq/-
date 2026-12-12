@@ -1,5 +1,4 @@
 
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/wide_root"
     android:layout_width="match_parent"
@@ -21,19 +20,15 @@
         android:id="@+id/wide_subject"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
         android:text="Название урока"
         android:textColor="#FFFFFF"
         android:textSize="20sp"
-        android:textStyle="bold"
-        android:maxLines="1"
-        android:ellipsize="end" />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/wide_countdown"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
         android:text="До звонка 15 мин."
         android:textColor="#D5E8F8"
         android:textSize="13sp" />
@@ -42,7 +37,6 @@
         android:id="@+id/wide_subtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
         android:text="08:30 – 09:15"
         android:textColor="#AFC5D9"
         android:textSize="11sp" />
@@ -60,19 +54,15 @@
         android:layout_height="wrap_content"
         android:text="09:25 Следующий урок"
         android:textColor="#FFFFFF"
-        android:textSize="12sp"
-        android:maxLines="1"
-        android:ellipsize="end" />
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/wide_next_two"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
         android:text="10:20 Ещё один урок"
         android:textColor="#B9CCDE"
-        android:textSize="12sp"
-        android:maxLines="1"
-        android:ellipsize="end" />
+        android:textSize="12sp" />
 
 </LinearLayout>
+
