@@ -15,7 +15,9 @@ class WideSchoolWidgetProvider : AppWidgetProvider() {
         manager: AppWidgetManager,
         ids: IntArray
     ) {
-        ids.forEach { update(context, manager, it) }
+        for (id in ids) {
+            update(context, manager, id)
+        }
     }
 
     companion object {
@@ -33,31 +35,43 @@ class WideSchoolWidgetProvider : AppWidgetProvider() {
             val lessons = SchoolWidgetData.lessons(context)
             val now = SchoolWidgetData.nowMinutes()
 
-            val current = lessons.firstOrNull {
-                val s = SchoolWidgetData.minutes(it.start) ?: return@firstOrNull false
-                val e = SchoolWidgetData.minutes(it.end) ?: return@firstOrNull false
-                now in s until e
+            val current = lessons.firstOrNull { lesson ->
+                val start = SchoolWidgetData.minutes(lesson.start)
+                val end = SchoolWidgetData.minutes(lesson.end)
+
+                start != null && end != null &&
+                    now >= start && now < end
             }
 
-            val upcoming = lessons.filter {
-                (SchoolWidgetData.minutes(it.start) ?: 0) > now
+            val upcoming = lessons.filter { lesson ->
+                val start = SchoolWidgetData.minutes(lesson.start)
+                start != null && start > now
             }.take(2)
 
             if (current != null) {
                 val end = SchoolWidgetData.minutes(current.end) ?: now
 
-                views.setTextViewText(R.id.wide_status, "СЕЙЧАС")
-                views.setTextViewText(R.id.wide_subject, current.subject)
+                views.setTextViewText(
+                    R.id.wide_status,
+                    "СЕЙЧАС ИДЁТ УРОК"
+                )
+
+                views.setTextViewText(
+                    R.id.wide_subject,
+                    current.subject
+                )
+
                 views.setTextViewText(
                     R.id.wide_countdown,
-                    "До звонка ${SchoolWidgetData.format(end - now)}"
+                    "До звонка: ${SchoolWidgetData.format(end - now)}"
                 )
+
                 views.setTextViewText(
                     R.id.wide_subtitle,
-                    "${current.start} – ${current.end}" +
-                            if (current.room.isNotBlank())
-                                " · Кабинет ${current.room}"
-                            else ""
+                    "${current.start} – ${current.end} " +
+                        if (current.room.isNotBlank())
+                            "· Кабинет ${current.room}"
+                        else ""
                 )
             } else {
                 views.setTextViewText(
@@ -67,27 +81,26 @@ class WideSchoolWidgetProvider : AppWidgetProvider() {
 
                 views.setTextViewText(
                     R.id.wide_subject,
-                    if (upcoming.isNotEmpty())
-                        "Следующий: ${upcoming[0].subject}"
-                    else "На сегодня всё!"
+                    upcoming.firstOrNull()?.subject ?: "На сегодня всё!"
                 )
 
-                val start = upcoming.firstOrNull()?.start
-                val startMinutes = start?.let {
+                val nextStart = upcoming.firstOrNull()?.start
+                val nextMinutes = nextStart?.let {
                     SchoolWidgetData.minutes(it)
                 }
 
                 views.setTextViewText(
                     R.id.wide_countdown,
-                    if (startMinutes != null)
-                        "До начала ${SchoolWidgetData.format(startMinutes - now)}"
-                    else "Можно отдыхать ☁"
+                    if (nextMinutes != null)
+                        "До начала: ${SchoolWidgetData.format(nextMinutes - now)}"
+                    else
+                        "Можно отдыхать ☁"
                 )
 
                 views.setTextViewText(
                     R.id.wide_subtitle,
-                    if (start != null) "Начало в $start"
-                    else "Домашние задания ждут в приложении"
+                    if (nextStart != null) "Начало в $nextStart"
+                    else "Загляни в приложение"
                 )
             }
 
@@ -105,15 +118,19 @@ class WideSchoolWidgetProvider : AppWidgetProvider() {
                 } ?: ""
             )
 
-            val open = PendingIntent.getActivity(
+            val openApp = PendingIntent.getActivity(
                 context,
                 1,
                 Intent(context, MainActivity::class.java),
                 PendingIntent.FLAG_UPDATE_CURRENT or
-                        PendingIntent.FLAG_IMMUTABLE
+                    PendingIntent.FLAG_IMMUTABLE
             )
 
-            views.setOnClickPendingIntent(R.id.wide_root, open)
+            views.setOnClickPendingIntent(
+                R.id.wide_root,
+                openApp
+            )
+
             manager.updateAppWidget(id, views)
         }
     }
